@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>NEXORA NEWS | SHIMUL</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#071426;--panel:#0d2038;--panel2:#102844;--blue:#38bdf8;--cyan:#67e8f9;--text:#eef7ff;--muted:#9bb1c8;--line:#1c3856}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#123b61 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#071426ee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1120px;margin:auto;padding:0 18px}.top{height:76px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:23px;font-weight:900;letter-spacing:1.5px}.brand span{color:var(--blue)}.tag{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:3px}
+.actions{display:flex;gap:8px}.btn{border:1px solid #285071;background:#102944;color:var(--text);padding:10px 13px;border-radius:12px;cursor:pointer;font-weight:700}.btn:hover,.btn.active{background:#0c83bd;border-color:#38bdf8}
+nav{display:flex;gap:8px;overflow:auto;padding:0 0 13px;scrollbar-width:none}nav button{white-space:nowrap;border:1px solid var(--line);background:#0c1e33;color:#b9cee2;border-radius:999px;padding:9px 15px;cursor:pointer}nav button.active{background:linear-gradient(90deg,#0284c7,#2563eb);color:white;border-color:transparent}
+main{padding:25px 0 45px}.hero{background:linear-gradient(115deg,#0d3454,#10233e 65%,#123b60);border:1px solid #245277;border-radius:24px;padding:27px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center;overflow:hidden}
+.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.04;margin:12px 0}.hero p{color:#bdd0e3;max-width:520px;line-height:1.6}.hero-art{height:180px;border-radius:18px;background:linear-gradient(135deg,#0ea5e9,#1d4ed8 55%,#0f172a);display:grid;place-items:center;font-size:72px;box-shadow:inset 0 0 50px #8be6ff44}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:28px 0 15px}.section-head h2{margin:0;font-size:21px}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(160deg,#102943,#0b1c30);border:1px solid var(--line);border-radius:17px;padding:17px;min-height:190px;display:flex;flex-direction:column}.card .category{color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:1.5px}.card h3{font-size:17px;line-height:1.35;margin:12px 0;color:#f3f8ff}.card p{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 14px}.card a{margin-top:auto;color:#7dd3fc;text-decoration:none;font-weight:700;font-size:13px}.status{padding:20px;border:1px dashed #315575;border-radius:15px;color:var(--muted);text-align:center;grid-column:1/-1}
+.breaking{display:flex;align-items:center;gap:12px;background:#301b2a;border:1px solid #74334a;border-radius:13px;padding:12px 15px;margin:20px 0}.live{background:#ef4444;color:white;border-radius:6px;padding:5px 8px;font-size:10px;font-weight:900;letter-spacing:1px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.tools input{flex:1;min-width:180px;background:#0c1e33;border:1px solid var(--line);border-radius:12px;color:white;padding:12px 14px;outline:none}.tools input:focus{border-color:var(--blue)}
+footer{text-align:center;border-top:1px solid var(--line);padding:25px 12px;color:var(--muted);font-size:12px}footer strong{display:block;color:#7dd3fc;letter-spacing:4px;font-size:16px;margin-top:8px}
+#notice{display:none;background:#102c47;border:1px solid #27618a;padding:12px;border-radius:12px;margin:14px 0;color:#d7efff}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero-art{height:120px;font-size:52px}.grid{grid-template-columns:1fr}.top{height:68px}.brand{font-size:19px}.actions .btn{padding:9px 10px;font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top">
+  <div><div class="brand">NEXORA <span>NEWS</span></div><div class="tag">THE WORLD · DISCOVERIES · FUTURE</div></div>
+  <div class="actions"><button class="btn" id="notifyBtn">🔔 Notifications</button></div>
+ </div>
+ <nav id="nav">
+  <button class="active" data-cat="Top">Top News</button><button data-cat="World">World</button><button data-cat="Bangladesh">Bangladesh</button><button data-cat="Technology">Technology</button><button data-cat="Science">Discoveries</button><button data-cat="Business">Business</button><button data-cat="Health">Health</button>
+ </nav>
+</div></header>
+<main class="wrap">
+ <section class="hero">
+  <div><div class="eyebrow">YOUR DAILY WINDOW TO THE WORLD</div><h1>Stay curious.<br><span style="color:#67e8f9">Stay informed.</span></h1><p>Explore global headlines, Bangladesh updates, science discoveries and technology stories — all in one place.</p><button class="btn active" onclick="loadNews('Top')">Explore latest news →</button></div>
+  <div class="hero-art">🌐</div>
+ </section>
+ <div class="breaking"><span class="live">LIVE UPDATES</span><span id="breakingText">Latest headlines are loading. Choose a category to explore.</span></div>
+ <div class="tools"><input id="search" placeholder="Search news topics..." aria-label="Search news"><button class="btn" id="searchBtn">Search</button><button class="btn" id="refreshBtn">↻ Refresh</button></div>
+ <div id="notice"></div>
+ <div class="section-head"><h2 id="sectionTitle">Top News</h2><span class="muted" id="updated">News feed</span></div>
+ <section class="grid" id="newsGrid"><div class="status">Loading latest headlines…</div></section>
+</main>
+<footer>Independent news reader · Check original sources for full reports.<strong>✦ SHIMUL ✦</strong></footer>
+<script>
+const grid=document.getElementById('newsGrid'), notice=document.getElementById('notice');
+let current='Top', query='', articles=[];
+const topics={Top:'latest world news',World:'world news',Bangladesh:'Bangladesh news',Technology:'technology news',Science:'science discoveries',Business:'business news',Health:'health news'};
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showNotice(t){notice.style.display='block';notice.textContent=t;}
+function render(items){
+ articles=items; grid.innerHTML='';
+ if(!items.length){grid.innerHTML='<div class="status">No stories found. Try another search or refresh later.</div>';return;}
+ items.slice(0,18).forEach(a=>{
+  const d=document.createElement('article');d.className='card';
+  d.innerHTML=`<div class="category">${esc(a.source||'NEWS UPDATE')}</div><h3>${esc(a.title)}</h3><p>${esc(a.description||'Open the original report to read the full story.')}</p><a href="${esc(a.link)}" target="_blank" rel="noopener">Read full story ↗</a>`;
+  grid.appendChild(d);
+ });
+ document.getElementById('breakingText').textContent=items[0]?.title||'Latest news updates';
+}
+async function getFeed(term){
+ const rss='https://news.google.com/rss/search?q='+encodeURIComponent(term)+'&hl=en-US&gl=US&ceid=US:en';
+ const proxies=[
+  'https://api.allorigins.win/raw?url='+encodeURIComponent(rss),
+  'https://corsproxy.io/?url='+encodeURIComponent(rss)
+ ];
+ for(const url of proxies){
+  try{
+   const r=await fetch(url,{cache:'no-store'});if(!r.ok)continue;
+   const xml=new DOMParser().parseFromString(await r.text(),'text/xml');
+   const nodes=[...xml.querySelectorAll('item')];
+   if(nodes.length)return nodes.map(n=>({title:n.querySelector('title')?.textContent||'News update',link:n.querySelector('link')?.textContent||'#',description:(n.querySelector('description')?.textContent||'').replace(/<[^>]*>/g,'').slice(0,180),source:n.querySelector('source')?.textContent||'GOOGLE NEWS'}));
+  }catch(e){}
+ }
+ throw new Error('Feed unavailable');
+}
+async function loadNews(cat=current,term=''){
+ current=cat;query=term;
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.cat===cat));
+ document.getElementById('sectionTitle').textContent=term?`Search: ${term}`:cat==='Top'?'Top News':cat;
+ document.getElementById('updated').textContent='Updating…';
+ grid.innerHTML='<div class="status">Fetching headlines…</div>';
+ try{
+  const data=await getFeed(term||topics[cat]||topics.Top);render(data);
+  document.getElementById('updated').textContent='Updated '+new Date().toLocaleTimeString();
+  notice.style.display='none';
+ }catch(e){
+  grid.innerHTML='<div class="status">Could not connect to the news feed right now. Please check your internet connection and try Refresh.</div>';
+  document.getElementById('updated').textContent='Feed unavailable';
+  showNotice('News feeds use public third-party relay services. They may occasionally be slow or unavailable.');
+ }
+}
+document.getElementById('nav').addEventListener('click',e=>{if(e.target.dataset.cat)loadNews(e.target.dataset.cat)});
+document.getElementById('refreshBtn').onclick=()=>loadNews(current,query);
+document.getElementById('searchBtn').onclick=()=>{const v=document.getElementById('search').value.trim();if(v)loadNews(current,v)};
+document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('searchBtn').click()});
+document.getElementById('notifyBtn').onclick=async()=>{
+ if(!('Notification'in window)){showNotice('This browser does not support notifications.');return;}
+ if(Notification.permission==='granted'){new Notification('NEXORA NEWS',{body:'Notifications are enabled while this page is open.'});showNotice('Notifications are already allowed by your browser.');return;}
+ const p=await Notification.requestPermission();showNotice(p==='granted'?'Notifications enabled. This demo checks updates only while the website is open.':'Notification permission was not granted.');
+};
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+loadNews();
+</script>
+</body></html>
