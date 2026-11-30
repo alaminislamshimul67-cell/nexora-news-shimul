@@ -1,12 +1,19 @@
-NEXORA NEWS — SHIMUL EDITION
+NEXORA NEWS — FREE GITHUB AUTO FEED
+This uses GitHub Actions on the public repository to fetch Google News RSS and update news.json every 30 minutes. The website reads news.json from the same GitHub Pages site, avoiding browser RSS proxy/CORS problems.
 
-1. Extract this ZIP.
-2. Upload index.html, manifest.json and sw.js to the root of a GitHub repository.
-3. In GitHub: Settings > Pages > Deploy from a branch > main > /(root) > Save.
-4. Wait for the Pages link to appear.
+UPLOAD THESE FILES TO THE ROOT OF YOUR EXISTING REPOSITORY:
+- index.html (replace)
+- sw.js (replace)
+- news.json (new)
+- fetch_news.py (new)
+- .github/workflows/update-news.yml (new; keep this exact folder path)
 
-Notes:
-- This is a static PWA website.
-- Headlines are fetched from Google News RSS through public relay services. Those services can be unavailable or rate-limited.
-- Browser notifications require permission and this version only works while the website is open. It does not provide background push notifications while closed.
-- Do not add passwords, private keys or personal data to the repository.
+After committing:
+1. Open the repository's Actions tab.
+2. Select "Update NEXORA News".
+3. Click "Run workflow" > "Run workflow" to start the first update.
+4. Wait for the run to finish green.
+5. Check that news.json has headlines, then open the Pages site and press Ctrl+Shift+R.
+The schedule runs every 30 minutes; GitHub may delay scheduled runs.
+
+If Actions are disabled, enable them in the repository Actions tab. This is intended for a public repository and uses GitHub-hosted runners. Availability and quotas are subject to GitHub's current free-plan limits. News content and links are provided by Google News RSS; verify reports at the original publisher.
