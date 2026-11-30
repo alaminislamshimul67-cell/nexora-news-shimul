@@ -65,19 +65,30 @@ function render(items){
 }
 async function getFeed(term){
  const rss='https://news.google.com/rss/search?q='+encodeURIComponent(term)+'&hl=en-US&gl=US&ceid=US:en';
- const proxies=[
-  'https://api.allorigins.win/raw?url='+encodeURIComponent(rss),
-  'https://corsproxy.io/?url='+encodeURIComponent(rss)
- ];
- for(const url of proxies){
-  try{
-   const r=await fetch(url,{cache:'no-store'});if(!r.ok)continue;
-   const xml=new DOMParser().parseFromString(await r.text(),'text/xml');
-   const nodes=[...xml.querySelectorAll('item')];
-   if(nodes.length)return nodes.map(n=>({title:n.querySelector('title')?.textContent||'News update',link:n.querySelector('link')?.textContent||'#',description:(n.querySelector('description')?.textContent||'').replace(/<[^>]*>/g,'').slice(0,180),source:n.querySelector('source')?.textContent||'GOOGLE NEWS'}));
-  }catch(e){}
- }
- throw new Error('Feed unavailable');
+ const parseXml = (xmlText) => {
+   const xml=new DOMParser().parseFromString(xmlText,'text/xml');
+   if(xml.querySelector('parsererror')) return [];
+   return [...xml.querySelectorAll('item')].map(n=>({
+     title:n.querySelector('title')?.textContent||'News update',
+     link:n.querySelector('link')?.textContent||'#',
+     description:(n.querySelector('description')?.textContent||'').replace(/<[^>]*>/g,'').slice(0,180),
+     source:n.querySelector('source')?.textContent||'GOOGLE NEWS'
+   }));
+ };
+ try {
+   const u='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss);
+   const r=await fetch(u,{cache:'no-store'});
+   if(r.ok){const j=await r.json();if(j.status==='ok'&&Array.isArray(j.items)&&j.items.length)return j.items.map(a=>({title:a.title||'News update',link:a.link||'#',description:(a.description||a.content||'').replace(/<[^>]*>/g,'').slice(0,180),source:a.author||j.feed?.title||'NEWS'}));}
+ } catch(e){}
+ try {
+   const r=await fetch('https://api.allorigins.win/get?url='+encodeURIComponent(rss),{cache:'no-store'});
+   if(r.ok){const j=await r.json();const items=parseXml(j.contents||'');if(items.length)return items;}
+ } catch(e){}
+ try {
+   const r=await fetch('https://corsproxy.io/?url='+encodeURIComponent(rss),{cache:'no-store'});
+   if(r.ok){const items=parseXml(await r.text());if(items.length)return items;}
+ } catch(e){}
+ throw new Error('All news feed providers failed');
 }
 async function loadNews(cat=current,term=''){
  current=cat;query=term;
@@ -92,7 +103,7 @@ async function loadNews(cat=current,term=''){
  }catch(e){
   grid.innerHTML='<div class="status">Could not connect to the news feed right now. Please check your internet connection and try Refresh.</div>';
   document.getElementById('updated').textContent='Feed unavailable';
-  showNotice('News feeds use public third-party relay services. They may occasionally be slow or unavailable.');
+  showNotice('News service is temporarily unreachable. Press Refresh in a moment. Free RSS relay providers may be down or blocked on your network.');
  }
 }
 document.getElementById('nav').addEventListener('click',e=>{if(e.target.dataset.cat)loadNews(e.target.dataset.cat)});
