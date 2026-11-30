@@ -67,6 +67,7 @@ async function getFeed(term){
  const response=await fetch('./news.json?ts='+Date.now(),{cache:'no-store'});
  if(!response.ok) throw new Error('news.json not available');
  const payload=await response.json();
+ window.NEXORA_FEED_UPDATED=payload.updatedAt||null;
  const key=Object.keys(topics).find(k=>topics[k]===term) || current;
  const all=Object.values(payload.categories||{}).flat();
  if(term && !Object.values(topics).includes(term)){
@@ -75,6 +76,7 @@ async function getFeed(term){
  }
  return (payload.categories?.[key] || payload.categories?.Top || []).slice(0,30);
 }
+function payloadUpdatedLabel(){return window.NEXORA_FEED_UPDATED ? 'Updated '+new Date(window.NEXORA_FEED_UPDATED).toLocaleString() : 'Latest available headlines';}
 async function loadNews(cat=current,term=''){
  current=cat;query=term;
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.cat===cat));
@@ -83,7 +85,7 @@ async function loadNews(cat=current,term=''){
  grid.innerHTML='<div class="status">Fetching headlines…</div>';
  try{
   const data=await getFeed(term||topics[cat]||topics.Top);render(data);
-  document.getElementById('updated').textContent='Updated '+new Date().toLocaleTimeString();
+  document.getElementById('updated').textContent=payloadUpdatedLabel();
   notice.style.display='none';
  }catch(e){
   grid.innerHTML='<div class="status">Could not connect to the news feed right now. Please check your internet connection and try Refresh.</div>';
